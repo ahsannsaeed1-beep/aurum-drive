@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="AURUM DRIVE — premium car rental concept. Luxury, executive, sports, SUV and family vehicles with flexible booking, airport rentals, chauffeur and corporate services.">
+<link rel="icon" href="data:,">
+<title>AURUM DRIVE — Premium Car Rental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0a0a0b;--bg2:#111113;--panel:#16171a;--panel2:#1c1d21;--line:rgba(201,168,106,.22);--line2:rgba(255,255,255,.09);
+ --gold:#c9a86a;--gold2:#e6c98c;--gold3:#9a7c46;--ink:#f4f1ea;--mut:#b8b4aa;--mut2:#8e8a81;
+ --ok:#7fc98f;--err:#ff9a8a;--r:18px;--max:1280px;
+ --serif:"Marcellus",serif;--it:"Cormorant Garamond",serif;--sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+button,[role=button],select,summary{min-height:40px}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;width:100%;min-height:44px;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,168,106,.65);outline-offset:1px;border-color:var(--gold)}
+select option{background:#17181b;color:var(--ink)}
+label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:7px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow.c{justify-content:center}.eyebrow.c::after{content:"";width:38px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:.01em}
+h2{font-size:clamp(32px,4.4vw,52px);margin:16px 0 14px}
+h2 em,h1 em{font-family:var(--it);font-style:italic;color:var(--gold2);letter-spacing:0}
+.lead{color:var(--mut);font-size:17px;max-width:640px}
+.sec{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;transition:.3s;min-height:48px;text-align:center}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#171207;box-shadow:0 12px 32px rgba(201,168,106,.28)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(201,168,106,.38)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.28);color:var(--ink);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-sm{padding:10px 20px;min-height:42px;font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(201,168,106,.08)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(127,201,143,.18);flex:none}
+.dot.req{background:var(--gold2);box-shadow:0 0 0 4px rgba(201,168,106,.18)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:.35s}
+header .bar{max-width:var(--max);margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+header.solid{background:rgba(10,10,11,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
+header.solid .bar{padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo .mark{width:38px;height:38px;border:1px solid var(--gold);transform:rotate(45deg);display:grid;place-items:center;flex:none}
+.logo .mark span{transform:rotate(-45deg);font-family:var(--serif);color:var(--gold2);font-size:18px}
+.logo .word{line-height:1.05}
+.logo .word b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.22em;display:block}
+.logo .word small{font-size:9px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;font-weight:700}
+nav.main{display:flex;align-items:center;gap:30px}
+nav.main a{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e8e4da;padding:10px 2px;position:relative;white-space:nowrap}
+nav.main a::after{content:"";position:absolute;left:0;bottom:4px;height:1px;width:0;background:var(--gold);transition:.3s}
+nav.main a:hover::after,nav.main a.on::after{width:100%}
+nav.main a.on{color:var(--gold2)}
+.burger{display:none;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:12px;width:46px;height:46px;place-items:center}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);margin:2.5px auto;transition:.3s}
+.mmenu{position:fixed;inset:0;z-index:70;background:rgba(8,8,9,.97);backdrop-filter:blur(14px);padding:96px 28px 40px;display:none;overflow:auto}
+.mmenu.open{display:block}
+.mmenu a{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:30px;padding:16px 2px;border-bottom:1px solid var(--line2)}
+.mmenu a span{color:var(--gold);font-size:18px}
+.mclose{position:absolute;top:20px;right:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,9,.62),rgba(8,8,9,.18) 34%,rgba(8,8,9,.55) 62%,rgba(10,10,11,.97));z-index:1}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(720px 420px at 18% 58%,rgba(201,168,106,.16),transparent 65%);z-index:1}
+.hero-in{position:relative;z-index:2;max-width:var(--max);margin:0 auto;width:100%;padding:150px 24px 44px}
+.hero h1{font-size:clamp(44px,7vw,92px);max-width:900px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.hero .sub{margin:20px 0 30px;font-size:clamp(16px,2vw,19px);color:#e9e5db;max-width:600px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+.bookpanel{background:rgba(16,16,18,.72);border:1px solid rgba(201,168,106,.35);border-radius:22px;backdrop-filter:blur(18px);padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.bookpanel .bp-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.bookpanel .bp-head b{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.06em}
+.bp-grid{display:grid;grid-template-columns:1.35fr 1.3fr 1.3fr .95fr auto;gap:14px;align-items:end}
+.bp-grid>*,.dt>*,.formgrid>*,.vd>*,.split>*{min-width:0}
+input,select,textarea{min-width:0}
+.dt{display:grid;grid-template-columns:1.32fr 1fr;gap:8px}
+.dt input{padding:11px 8px;font-size:14px}
+.err{color:var(--err);font-size:13px;font-weight:600;margin-top:8px;display:none}
+.err.show{display:block}
+.trustbar{border-bottom:1px solid var(--line2);background:var(--bg2)}
+.trustbar .wrap{display:flex;justify-content:space-between;gap:18px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+.trustbar div{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#ddd8cd}
+.trustbar svg{color:var(--gold);flex:none}
+/* categories */
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px;margin-top:44px}
+.catcard{position:relative;border-radius:var(--r);overflow:hidden;width:100%;height:100%;border:1px solid var(--line2);text-align:left;padding:0;background:var(--panel);color:var(--ink)}
+.catcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.catcard:hover img{transform:scale(1.07)}
+.catcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,5,6,.88))}
+.catcard .cc{position:absolute;z-index:2;left:20px;right:20px;bottom:18px}
+.catcard h3{font-size:24px}
+.catcard p{font-size:13px;color:#d8d3c7}
+.catcard .go{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-top:8px;display:inline-block}
+/* fleet */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 8px}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font-weight:700;font-size:13px;transition:.25s;min-height:42px}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#171207;border-color:transparent}
+.fleetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.vcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:20px;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.vcard:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 28px 56px rgba(0,0,0,.5)}
+.vcard .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
+.vcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.vcard:hover .ph img{transform:scale(1.08)}
+.vcard .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 40%,rgba(0,0,0,.35))}
+.vcard .avail{position:absolute;z-index:2;top:14px;left:14px;display:flex;align-items:center;gap:8px;background:rgba(10,10,11,.72);backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.vcard .cat{position:absolute;z-index:2;top:14px;right:14px;background:rgba(201,168,106,.92);color:#171207;padding:6px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.vcard .bd{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.vcard h3{font-size:23px}
+.vcard .ex{font-size:11.5px;color:var(--mut2);margin:3px 0 14px}
+.specs{display:flex;gap:16px;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.specs span{display:flex;align-items:center;gap:7px;font-size:13px;color:#d9d4c8;font-weight:600}
+.specs svg{color:var(--gold)}
+.price{margin:15px 0 17px}
+.price small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+.price b{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--gold2)}
+.vcard .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.notebox{border:1px dashed rgba(201,168,106,.45);background:rgba(201,168,106,.06);border-radius:14px;padding:16px 18px;font-size:14px;color:#e3ddcf}
+.searchbanner{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:rgba(201,168,106,.07);border-radius:16px;padding:16px 20px;margin-top:26px}
+/* why / services */
+.whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.why{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:30px 28px;transition:.3s}
+.why:hover{border-color:var(--line);transform:translateY(-4px)}
+.why .ic{width:54px;height:54px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold2);margin-bottom:18px;background:rgba(201,168,106,.07)}
+.why h3{font-size:21px;margin-bottom:9px}
+.why p{color:var(--mut);font-size:14.5px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.split .imgwrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2)}
+.split .imgwrap img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.split .imgwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 55%,rgba(5,5,6,.65))}
+.servgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:320px;gap:20px;margin-top:46px}
+.scard{position:relative;border-radius:20px;overflow:hidden;height:100%;border:1px solid var(--line2);display:flex;align-items:flex-end;text-align:left;padding:0;color:var(--ink);background:var(--panel);width:100%}
+.scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.scard:hover img{transform:scale(1.07)}
+.scard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.08) 30%,rgba(5,5,6,.92))}
+.scard .sc{position:relative;z-index:2;padding:24px}
+.scard h3{font-size:25px;margin-bottom:7px}
+.scard p{font-size:14px;color:#dcd7cb}
+.scard .go{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;display:inline-block;margin-top:12px}
+/* steps / testimonials / faq */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px;counter-reset:st}
+.step{padding:28px 24px;border:1px solid var(--line2);border-radius:20px;background:var(--panel);position:relative}
+.step .n{font-family:var(--serif);font-size:44px;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{color:var(--mut);font-size:14px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.tcard{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:30px 28px}
+.tcard .stars{color:var(--gold);letter-spacing:4px;font-size:15px}
+.tcard blockquote{font-family:var(--it);font-size:21px;line-height:1.45;margin:16px 0 20px;color:#efece3}
+.tcard .who{display:flex;align-items:center;gap:13px}
+.tcard .av{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);color:var(--gold2);flex:none}
+.tcard .who b{display:block;font-size:14px}
+.tcard .who small{color:var(--mut2);font-size:12px}
+.faq{max-width:820px;margin:42px auto 0}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 4px;font-family:var(--serif);font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{color:var(--gold);font-size:24px;transition:.3s;flex:none}
+.faq details[open] summary span{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 4px 22px;font-size:15px;max-width:700px}
+.ctaband{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.ctaband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ctaband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.9),rgba(5,5,6,.45))}
+.ctaband .in{position:relative;z-index:2;padding:64px 56px;max-width:640px}
+/* inner pages */
+.pagehero{position:relative;padding:168px 0 70px;overflow:hidden}
+.pagehero img.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.pagehero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.72),rgba(10,10,11,.55) 55%,var(--bg))}
+.pagehero .wrap{position:relative;z-index:2}
+.pagehero h1{font-size:clamp(40px,6vw,72px);margin:16px 0 14px}
+.crumbs{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.crumbs a{color:var(--gold2)}
+/* vehicle detail */
+.vd{display:grid;grid-template-columns:1.55fr .95fr;gap:36px;align-items:start}
+.gallery .main{border-radius:22px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:16/10}
+.gallery .main img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gallery .main img.crop1{object-position:center}
+.gallery .main img.crop2{object-position:left center;transform:scale(1.35)}
+.gallery .main img.crop3{object-position:right center;transform:scale(1.35)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.thumbs button{border:1px solid var(--line2);border-radius:14px;overflow:hidden;padding:0;background:none;aspect-ratio:16/9}
+.thumbs button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:28px}
+.panel h3{font-size:23px;margin-bottom:14px}
+.specgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.specgrid div{border:1px solid var(--line2);border-radius:14px;padding:15px;background:rgba(255,255,255,.02)}
+.specgrid small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut2);font-weight:700;margin-bottom:4px}
+.specgrid b{font-size:15px}
+.ticklist{list-style:none;display:grid;gap:11px}
+.ticklist li{display:flex;gap:11px;color:#ddd8cd;font-size:14.5px}
+.ticklist li::before{content:"✓";color:var(--gold2);font-weight:800;flex:none}
+table.rates{width:100%;border-collapse:collapse}
+table.rates td,table.rates th{padding:13px 6px;border-bottom:1px solid var(--line2);text-align:left;font-size:14.5px}
+table.rates th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2)}
+table.rates td:last-child,table.rates th:last-child{text-align:right;color:var(--gold2);font-weight:700}
+.sticky{position:sticky;top:96px}
+/* forms / booking */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.formgrid .full{grid-column:1/-1}
+.fld .ferr{color:var(--err);font-size:12.5px;font-weight:600;margin-top:6px;display:none}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--err)}
+.fld.bad .ferr{display:block}
+.stepsbar{display:flex;gap:8px;margin:34px 0 30px;flex-wrap:wrap}
+.stepsbar div{flex:1;min-width:120px;padding:13px 16px;border:1px solid var(--line2);border-radius:14px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);display:flex;gap:10px;align-items:center}
+.stepsbar div b{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);flex:none;font-size:12px}
+.stepsbar div.on{border-color:var(--gold);color:var(--ink);background:rgba(201,168,106,.08)}
+.stepsbar div.done{color:var(--gold2)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.extra{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line2);border-radius:16px;padding:18px;cursor:pointer;background:rgba(255,255,255,.02);transition:.25s;text-transform:none;letter-spacing:0}
+.extra:hover{border-color:var(--line)}
+.extra input{width:22px;height:22px;min-height:22px;accent-color:var(--gold);flex:none;margin-top:2px}
+.extra b{display:block;font-size:15px;color:var(--ink)}
+.extra small{color:var(--mut);font-size:13px;display:block;margin-top:2px}
+.extra .pr{margin-left:auto;color:var(--gold2);font-size:12px;font-weight:800;white-space:nowrap;padding-top:3px}
+.sumrow{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14.5px}
+.sumrow span{color:var(--mut)} .sumrow b{text-align:right}
+.success{text-align:center;padding:56px 30px}
+.success .ring{width:86px;height:86px;margin:0 auto 24px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:36px;color:var(--gold2);background:rgba(201,168,106,.08)}
+.refcode{font-family:var(--serif);font-size:30px;letter-spacing:.18em;color:var(--gold2);border:1px dashed var(--line);display:inline-block;padding:12px 28px;border-radius:14px;margin:18px 0}
+/* footer */
+footer{background:#080809;border-top:1px solid var(--line2);margin-top:0}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:44px;padding:72px 0 52px}
+footer h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer ul a,footer ul li{color:var(--mut);font-size:14.5px}
+footer ul a:hover{color:var(--gold2)}
+footer .fabout{color:var(--mut);font-size:14.5px;margin:16px 0 20px;max-width:330px}
+.socials{display:flex;gap:10px}
+.socials a{width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--mut);font-size:12px;font-weight:800;transition:.25s}
+.socials a:hover{border-color:var(--gold);color:var(--gold2)}
+.fbottom{border-top:1px solid var(--line2)}
+.fbottom .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px;flex-wrap:nowrap;white-space:nowrap;font-size:12.5px;color:var(--mut2)}
+.fbottom nav{display:flex;gap:18px}
+.fbottom a{padding:6px 0}
+.fbottom a:hover{color:var(--gold2)}
+/* whatsapp */
+.wa{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(145deg,#1d1e22,#101012);color:#8fe3a8;display:grid;place-items:center;box-shadow:0 16px 38px rgba(0,0,0,.55);transition:.3s}
+.wa:hover{transform:translateY(-3px);border-color:var(--gold)}
+.wapanel{position:fixed;right:20px;bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:56;width:min(330px,calc(100vw - 40px));background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.6);display:none}
+.wapanel.open{display:block}
+.wapanel h3{font-size:21px;margin-bottom:8px}
+.wapanel p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.legal h3{font-size:24px;margin:34px 0 10px}
+.legal p,.legal li{color:var(--mut);font-size:15px}
+.legal ul{padding-left:20px;display:grid;gap:8px;margin-top:8px}
+@media(max-width:1080px){
+ nav.main{gap:18px}nav.main a{font-size:11.5px}
+ .bp-grid{grid-template-columns:1fr 1fr 1fr}
+ .bp-grid .btn{grid-column:1/-1}
+ .fleetgrid,.whygrid,.servgrid,.tgrid{grid-template-columns:repeat(2,1fr)}
+ .catgrid{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .vd{grid-template-columns:1fr}.sticky{position:static}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+ nav.main{display:none}.burger{display:grid}
+ .split{grid-template-columns:1fr;gap:34px}
+ .sec{padding:68px 0}
+}
+@media(max-width:860px){#bkgrid{grid-template-columns:1fr !important}.vd-cols{grid-template-columns:1fr !important}}
+@media(max-width:620px){
+ .hero .bgimg{height:68%;object-position:60% center}
+ .wa{width:52px;height:52px;right:14px}
+ .wrap{padding:0 18px}
+ header .bar{padding:14px 18px}
+ .logo .word b{font-size:17px}
+ .hero-in{padding:118px 18px 30px}
+ .hero h1{font-size:42px}
+ .hero .sub{font-size:15.5px;margin:14px 0 20px}
+ .hero-cta{margin-bottom:24px}.hero-cta .btn{flex:1;padding:13px 14px}
+ .bookpanel{padding:18px}
+ .bp-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .bp-grid .loc{grid-column:1/-1}
+ .dt{grid-template-columns:1fr}
+ .fleetgrid,.whygrid,.servgrid,.tgrid,.steps,.extras,.formgrid{grid-template-columns:1fr}
+ .catgrid{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:12px}.catcard h3{font-size:18px}.catcard p{display:none}
+ .specgrid{grid-template-columns:1fr 1fr}
+ .ctaband .in{padding:42px 26px}
+ .fgrid{grid-template-columns:1fr;gap:34px;padding:54px 0 40px}
+ .fbottom .wrap{font-size:11px;gap:8px}
+ .fbottom nav{gap:12px}
+ .trustbar .wrap{gap:12px}
+ .stepsbar div{min-width:calc(50% - 4px)}
+ .pagehero{padding:132px 0 52px}
+ .panel{padding:22px}
+}
+</style>
+<script src="d1.js"></script><script src="d2.js"></script><script src="d3.js"></script><script src="d4.js"></script><script src="d5.js"></script><script>
+(function(){function sw(){document.querySelectorAll('img[src^="__IMGS["]').forEach(function(im){var k=im.getAttribute('src').slice(7,-1);if(window.__IMGS&&window.__IMGS[k])im.src=window.__IMGS[k];});}
+new MutationObserver(sw).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+setInterval(sw,400);document.addEventListener('DOMContentLoaded',sw);})();
+</script></head>
+<body>
+<header id="hdr">
+ <div class="bar">
+  <a class="logo" href="#/" aria-label="AURUM DRIVE home">
+   <span class="mark"><span>A</span></span>
+   <span class="word"><b>AURUM DRIVE</b><small>Premium Car Rental</small></span>
+  </a>
+  <nav class="main" aria-label="Main navigation" id="mainnav"></nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+ </div>
+</header>
+<div class="mmenu" id="mmenu" role="dialog" aria-label="Mobile menu">
+ <button class="mclose" id="mclose" aria-label="Close menu">✕</button>
+ <div id="mlinks"></div>
+ <p style="color:var(--mut2);font-size:13px;margin-top:26px">AURUM DRIVE is a placeholder brand name for this concept — ready to be replaced with the client's identity.</p>
+</div>
+<main id="app"></main>
+<footer id="ftr"></footer>
+<button class="wa" id="wabtn" aria-label="WhatsApp enquiry" aria-expanded="false">
+ <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+</button>
+<div class="wapanel" id="wapanel" role="dialog" aria-label="WhatsApp enquiry">
+ <h3>WhatsApp Enquiry</h3>
+ <p>Message our reservations team for availability, rates and chauffeur requests. WhatsApp number: <b style="color:var(--gold2)">to be confirmed</b> — in the meantime, send an enquiry and we will reply by email.</p>
+ <a class="btn btn-gold btn-sm" href="#/contact" id="wacta" style="width:100%">Send an Enquiry</a>
+</div>
+<script>
+"use strict";
+/* ============ DATA (extend here) ============ */
+var CATEGORIES=[
+ {id:"economy",name:"Economy Cars",img:__IMGS["k0"],blurb:"Smart, efficient city driving"},
+ {id:"sedans",name:"Sedans",img:__IMGS["k1"],blurb:"Comfort for business & leisure"},
+ {id:"suvs",name:"SUVs",img:__IMGS["k2"],blurb:"Space, presence, versatility"},
+ {id:"luxury",name:"Luxury Cars",img:__IMGS["k3"],blurb:"Flagship refinement, chauffeur-ready"},
+ {id:"sports",name:"Sports Cars",img:__IMGS["k4"],blurb:"Performance for the occasion"},
+ {id:"executive",name:"Executive Vehicles",img:__IMGS["k5"],blurb:"Arrive composed, every time"},
+ {id:"seven",name:"7-Seater Family Vehicles",img:__IMGS["k6"],blurb:"Room for everyone, and everything"}
+];
+var VEHICLES=[
+ {id:"yaris",name:"Toyota Yaris",cat:"economy",img:__IMGS["k0"],trans:"Automatic",seats:5,fuel:"Petrol Hybrid",doors:5,bags:2,avail:"enquire",desc:"Compact, economical and effortless in the city — ideal for short trips, airport runs and everyday driving with hybrid efficiency."},
+ {id:"polo",name:"Volkswagen Polo",cat:"economy",img:__IMGS["k7"],trans:"Manual",seats:5,fuel:"Petrol",doors:5,bags:2,avail:"enquire",desc:"A refined hatchback with a premium cabin feel, easy parking and low running costs — a smart choice for city and weekend hire."},
+ {id:"camry",name:"Toyota Camry",cat:"sedans",img:__IMGS["k1"],trans:"Automatic",seats:5,fuel:"Petrol Hybrid",doors:4,bags:3,avail:"enquire",desc:"A spacious, quiet hybrid sedan with generous rear legroom — equally at home on business travel and long-distance journeys."},
+ {id:"octavia",name:"Škoda Octavia",cat:"sedans",img:__IMGS["k8"],trans:"Automatic",seats:5,fuel:"Petrol",doors:5,bags:4,avail:"request",desc:"A practical, comfortable sedan with one of the largest boots in its class — perfect for families and longer stays."},
+ {id:"qashqai",name:"Nissan Qashqai",cat:"suvs",img:__IMGS["k2"],trans:"Automatic",seats:5,fuel:"Petrol Hybrid",doors:5,bags:3,avail:"enquire",desc:"A confident crossover with a raised driving position, modern driver assistance and flexible luggage space."},
+ {id:"tucson",name:"Hyundai Tucson",cat:"suvs",img:__IMGS["k9"],trans:"Automatic",seats:5,fuel:"Petrol",doors:5,bags:4,avail:"enquire",desc:"Bold styling, a spacious cabin and all-weather confidence — a versatile SUV for family trips and touring."},
+ {id:"sclass",name:"Mercedes-Benz S-Class",cat:"luxury",img:__IMGS["k3"],trans:"Automatic",seats:5,fuel:"Petrol",doors:4,bags:3,avail:"request",desc:"The flagship. Exceptional ride comfort, a serene cabin and presence that suits VIP arrivals, weddings and chauffeur service."},
+ {id:"bmw7",name:"BMW 7 Series",cat:"luxury",img:__IMGS["k10"],trans:"Automatic",seats:5,fuel:"Petrol",doors:4,bags:3,avail:"request",desc:"Executive luxury with a commanding road presence and first-class rear-seat comfort for directors and distinguished guests."},
+ {id:"rangerover",name:"Range Rover",cat:"luxury",img:__IMGS["k11"],trans:"Automatic",seats:5,fuel:"Diesel",doors:5,bags:4,avail:"request",desc:"Effortless luxury with genuine all-terrain ability — equally suited to country estates, events and premium family travel."},
+ {id:"porsche911",name:"Porsche 911 Carrera",cat:"sports",img:__IMGS["k4"],trans:"Automatic",seats:4,fuel:"Petrol",doors:2,bags:1,avail:"request",desc:"An icon. Precision engineering and unmistakable design for weekends, celebrations and drives you will remember."},
+ {id:"mustang",name:"Ford Mustang GT",cat:"sports",img:__IMGS["k12"],trans:"Automatic",seats:4,fuel:"Petrol",doors:2,bags:2,avail:"enquire",desc:"American muscle with a soundtrack to match — a head-turning choice for road trips and special occasions."},
+ {id:"bmw5",name:"BMW 5 Series",cat:"executive",img:__IMGS["k5"],trans:"Automatic",seats:5,fuel:"Petrol",doors:4,bags:3,avail:"enquire",desc:"The executive benchmark: composed, comfortable and quietly impressive for client meetings and airport transfers."},
+ {id:"eclass",name:"Mercedes-Benz E-Class",cat:"executive",img:__IMGS["k13"],trans:"Automatic",seats:5,fuel:"Diesel",doors:4,bags:3,avail:"enquire",desc:"Refined, efficient and supremely comfortable over distance — a favourite for corporate and chauffeur work."},
+ {id:"audia6",name:"Audi A6",cat:"executive",img:__IMGS["k14"],trans:"Automatic",seats:5,fuel:"Petrol",doors:4,bags:3,avail:"request",desc:"Understated technology-led luxury with a calm, beautifully finished cabin for business travel."},
+ {id:"sorento",name:"Kia Sorento",cat:"seven",img:__IMGS["k6"],trans:"Automatic",seats:7,fuel:"Diesel",doors:5,bags:4,avail:"enquire",desc:"Seven seats, generous luggage space and long-distance comfort — the family flagship for holidays and group travel."},
+ {id:"touran",name:"Volkswagen Touran",cat:"seven",img:__IMGS["k15"],trans:"Automatic",seats:7,fuel:"Petrol",doors:5,bags:3,avail:"enquire",desc:"Clever, flexible seven-seat practicality with sliding, folding seats — built around real family life."}
+];
+var SERVICES=[
+ {id:"airport",name:"Airport Car Rentals",img:__IMGS["k16"],tag:"Arrive & drive",desc:"Step off the plane and into a prepared, valeted vehicle. Flight-aware pickup, meet-and-greet options and flexible return — so the journey begins the moment you land.",points:["Flight-tracked pickup timing","Meet & greet at arrivals (on request)","Child seats fitted before arrival","Flexible return and extension options"]},
+ {id:"chauffeur",name:"Chauffeur Services",img:__IMGS["k17"],tag:"Sit back",desc:"Professional chauffeurs in luxury and executive vehicles for events, roadshows, weddings and VIP guests — discreet, punctual and immaculately presented.",points:["Luxury & executive vehicle choice","Hourly, daily and event hire","Airport and hotel transfers","Discreet, professional drivers"]},
+ {id:"longterm",name:"Long-Term Rentals",img:__IMGS["k18"],tag:"Weeks to months",desc:"Monthly rental without the commitment of ownership or leasing. One simple arrangement covering maintenance, support and vehicle swaps as your needs change.",points:["Monthly rolling arrangements","Maintenance & support included","Swap vehicles as needs change","Ideal for relocations & projects"]},
+ {id:"corporate",name:"Corporate Car Rentals",img:__IMGS["k5"],tag:"For business",desc:"A dependable fleet partner for companies of every size — account billing, priority availability and vehicles that represent your business properly.",points:["Business account & invoicing","Priority vehicle availability","Executive & luxury options","Dedicated account support"]},
+ {id:"luxuryhire",name:"Luxury Vehicle Hire",img:__IMGS["k4"],tag:"Special occasions",desc:"Flagship saloons, prestige SUVs and sports cars for weddings, celebrations and once-in-a-lifetime weekends — delivered detailed and ready.",points:["Weddings & celebrations","Sports & prestige collection","Delivery to your venue","Chauffeur option available"]},
+ {id:"businesstravel",name:"Business Travel Solutions",img:__IMGS["k13"],tag:"Travel managed",desc:"End-to-end ground transport for travelling teams: airport transfers, multi-city itineraries and executive hire coordinated under one point of contact.",points:["Multi-city itinerary support","Team & group bookings","One point of contact","Consolidated billing"]}
+];
+var EXTRAS=[
+ {id:"driver",name:"Additional Driver",desc:"Share the driving with a second named driver."},
+ {id:"childseat",name:"Child Seat",desc:"Age-appropriate seat, fitted before pickup."},
+ {id:"gps",name:"GPS / Satellite Navigation",desc:"Turn-by-turn navigation for unfamiliar routes."},
+ {id:"protection",name:"Full Protection Package",desc:"Enhanced cover for complete peace of mind."},
+ {id:"delivery",name:"Delivery & Collection",desc:"We bring the car to you, and collect it after."},
+ {id:"fuel",name:"Prepaid Fuel",desc:"Return the car at any fuel level, no refuel stop."}
+];
+var LOCATIONS=["Airport Terminal — to be confirmed","City Centre Office — to be confirmed","Hotel Delivery — to be confirmed","Home / Office Delivery — to be confirmed"];
+var FAQS=[
+ ["What do I need to rent a car?","Typically a valid driving licence held for a minimum period, a payment card in the main driver's name, and proof of identity. Exact requirements, minimum age and deposit details are to be confirmed by the client and will be shown here before launch."],
+ ["How does pricing work?","Every vehicle will show clear daily, weekly and monthly rates with no hidden charges. Rates are currently marked “Rate to be confirmed” in this concept — final pricing, deposits and mileage terms will be published here."],
+ ["Can I collect from the airport?","Yes — airport pickup is a core service, with flight-aware timing and meet-and-greet options. The specific airport terminals served are to be confirmed."],
+ ["What insurance is included?","Standard cover will be included with every rental, with an optional Full Protection Package for enhanced cover. Full insurance details, excess amounts and exclusions are to be confirmed and published in the Rental Policy."],
+ ["Can I add a driver, child seat or GPS?","Yes. Additional driver, child seats, GPS, delivery & collection and prepaid fuel can all be added during booking. Extra prices are to be confirmed."],
+ ["What is the cancellation policy?","Flexible cancellation terms will be published here once confirmed by the client. This concept demonstrates the booking journey only — nothing is booked or charged."]
+];
+var NAV=[["Home","#/"],["Our Fleet","#/fleet"],["Rental Services","#/services"],["About Us","#/about"],["Contact","#/contact"],["My Booking","#/my-booking"]];
+/* ============ STATE ============ */
+var state={search:null,fleetCat:"all",booking:null,lastRef:null};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function catName(id){var c=CATEGORIES.filter(function(x){return x.id===id})[0];return c?c.name:id}
+function veh(id){return VEHICLES.filter(function(x){return x.id===id})[0]}
+function dstr(d){return d.toISOString().slice(0,10)}
+function fmtDate(s){if(!s)return"—";var d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+function daysBetween(a,b){return Math.max(0,Math.round((new Date(b)-new Date(a))/86400000))}
+var ICON={
+ users:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.2c2 .6 3.5 2.1 4 4.8"/></svg>',
+ gear:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+ fuel:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2.5A1.5 1.5 0 0 1 19 10.5V17a2 2 0 0 0 4 0V9.8L20.5 7M7.5 7h5v4h-5z"/></svg>',
+ bag:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+ shield:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ gem:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M12 21L8.5 9 12 3l3.5 6z"/></svg>',
+ tag:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.8"/></svg>',
+ cal:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ pin:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+ eye:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+ headset:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/><path d="M19 20a3 3 0 0 1-3 2h-3"/></svg>',
+ check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg>'
+};
+/* ============ COMPONENTS ============ */
+function availTag(v){return v.avail==="enquire"
+ ?'<span class="avail"><span class="dot"></span>Available to enquire</span>'
+ :'<span class="avail"><span class="dot req"></span>On request</span>'}
+function vcard(v){
+ return '<article class="vcard"><div class="ph"><img src="'+v.img+'" alt="'+esc(v.name)+' — '+esc(catName(v.cat))+' example vehicle" loading="eager">'+availTag(v)+'<span class="cat">'+esc(catName(v.cat).replace(" Cars","").replace(" Vehicles",""))+'</span></div>'
+ +'<div class="bd"><h3>'+esc(v.name)+'</h3><p class="ex">Fleet example — final model to be confirmed</p>'
+ +'<div class="specs"><span>'+ICON.gear+esc(v.trans)+'</span><span>'+ICON.users+v.seats+' seats</span><span>'+ICON.fuel+esc(v.fuel)+'</span><span>'+ICON.bag+v.bags+' bags</span></div>'
+ +'<div class="price"><small>Daily rate</small><b>Rate to be confirmed</b></div>'
+ +'<div class="acts"><a class="btn btn-ghost btn-sm" href="#/vehicle/'+v.id+'">View Details</a><a class="btn btn-gold btn-sm" href="#/booking/'+v.id+'">Book Now</a></div></div></article>';
+}
+function locOptions(sel){return '<option value="">Select location</option>'+LOCATIONS.map(function(l){return '<option '+(sel===l?"selected":"")+'>'+esc(l)+'</option>'}).join("")}
+function catOptions(sel,all){return (all?'<option value="all">All categories</option>':"")+CATEGORIES.map(function(c){return '<option value="'+c.id+'" '+(sel===c.id?"selected":"")+'>'+esc(c.name)+'</option>'}).join("")}
+function bookingPanel(){
+ var t=new Date(),p=new Date(t.getTime()+86400000),r=new Date(t.getTime()+4*86400000);
+ var s=state.search||{};
+ return '<form class="bookpanel" id="searchform" novalidate><div class="bp-head"><b>Reserve Your Vehicle</b><span class="tag">Best rate promise — details to be confirmed</span></div>'
+ +'<div class="bp-grid">'
+ +'<div class="loc"><label for="s-loc">Pickup Location</label><select id="s-loc">'+locOptions(s.loc)+'</select></div>'
+ +'<div><label>Pickup Date &amp; Time</label><div class="dt"><input type="date" id="s-pdate" value="'+(s.pdate||dstr(p))+'" aria-label="Pickup date"><input type="time" id="s-ptime" value="'+(s.ptime||"10:00")+'" aria-label="Pickup time"></div></div>'
+ +'<div><label>Return Date &amp; Time</label><div class="dt"><input type="date" id="s-rdate" value="'+(s.rdate||dstr(r))+'" aria-label="Return date"><input type="time" id="s-rtime" value="'+(s.rtime||"10:00")+'" aria-label="Return time"></div></div>'
+ +'<div><label for="s-cat">Vehicle Category</label><select id="s-cat">'+catOptions(s.cat||"all",true)+'</select></div>'
+ +'<button class="btn btn-gold" type="submit" style="white-space:nowrap">Search Available Cars</button>'
+ +'</div><p class="err" id="s-err" role="alert"></p></form>';
+}
+function whyCards(){
+ var items=[
+  [ICON.gem,"Premium &amp; Well-Maintained Fleet","Every vehicle prepared, valeted and inspected before each rental — presented to a standard we would expect ourselves."],
+  [ICON.tag,"Competitive Rental Rates","Premium vehicles at honest rates, with weekly and monthly pricing that rewards longer journeys."],
+  [ICON.cal,"Flexible Booking Options","Extend, amend or return early with clear terms — plans change, and your rental should keep up."],
+  [ICON.pin,"Convenient Pickup &amp; Drop-Off","Airport, city and hotel collection, plus delivery to your door where available. Locations to be confirmed."],
+  [ICON.eye,"Transparent Pricing","The rate you see is the rate you pay. No hidden charges, no surprises at the counter — ever."],
+  [ICON.headset,"Dedicated Customer Support","A real team on hand before, during and after your rental, including WhatsApp enquiry support."]
+ ];
+ return '<div class="whygrid">'+items.map(function(i){return '<div class="why rv"><div class="ic">'+i[0]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p></div>'}).join("")+'</div>';
+}
+function stepsHtml(){
+ var s=[["Choose Your Car","Browse the fleet by category and pick the vehicle that fits your journey."],
+ ["Book in Minutes","Select dates, location and extras — clear pricing structure, no hidden charges."],
+ ["Collect &amp; Drive","Meet us at pickup or have the car delivered, prepared and ready to go."],
+ ["Return with Ease","Drop off, hand back the keys, and we take care of the rest."]];
+ return '<div class="steps">'+s.map(function(x,i){return '<div class="step rv"><div class="n">0'+(i+1)+'</div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("")+'</div>';
+}
+function testimonials(){
+ var t=[["Sample review — the car was immaculate and collection took minutes. Exactly the standard you hope for.","Sample Customer","Airport rental"],
+ ["Sample review — booking was effortless and the team could not have been more helpful with our family trip.","Sample Customer","7-seater hire"],
+ ["Sample review — an executive car that genuinely impressed our clients. We will use Aurum Drive again.","Sample Customer","Corporate account"]];
+ return '<div class="tgrid">'+t.map(function(x){return '<div class="tcard rv"><span class="tag">Sample</span><div class="stars" style="margin-top:14px" aria-label="Five stars sample">★★★★★</div><blockquote>“'+x[0]+'”</blockquote><div class="who"><span class="av">'+x[1].charAt(0)+'</span><span><b>'+x[1]+'</b><small>'+x[2]+' · placeholder testimonial</small></span></div></div>'}).join("")+'</div>';
+}
+function faqHtml(){return '<div class="faq">'+FAQS.map(function(f){return '<details><summary>'+esc(f[0])+'<span>+</span></summary><p>'+esc(f[1])+'</p></details>'}).join("")+'</div>'}
+function serviceCards(list){
+ return '<div class="servgrid">'+list.map(function(s){
+  return '<a class="scard" href="#/service/'+s.id+'"><img src="'+s.img+'" alt="'+esc(s.name)+'" loading="eager"><span class="sc"><span class="tag">'+esc(s.tag)+'</span><h3 style="margin-top:12px">'+esc(s.name)+'</h3><p>'+esc(s.desc.split(".")[0])+'.</p><span class="go">Explore Service →</span></span></a>';
+ }).join("")+'</div>';
+}
+/* ============ VIEWS ============ */
+function viewHome(){
+ var featured=["sclass","porsche911","rangerover","bmw5","sorento","qashqai"].map(veh);
+ return '<section class="hero"><img class="bgimg" src="__IMGS[k16]" alt="Black luxury Mercedes-Benz S-Class at night outside a premium hotel entrance" loading="eager">'
+ +'<div class="hero-in"><p class="eyebrow">Aurum Drive · Premium Car Rental</p>'
+ +'<h1>Your Journey. Your Choice. <em>Your Drive.</em></h1>'
+ +'<p class="sub">Discover exceptional vehicles, flexible rental options and a seamless booking experience. Your next journey starts here.</p>'
+ +'<div class="hero-cta"><a class="btn btn-gold" href="#/fleet">Explore Our Fleet</a><a class="btn btn-ghost" href="#/services">Rental Services</a></div>'
+ +bookingPanel()+'</div></section>'
+ +'<div class="trustbar"><div class="wrap">'
+ +["Transparent pricing","Flexible booking","Airport pickup","Premium maintained fleet","Dedicated support"].map(function(x){return '<div>'+ICON.check+x+'</div>'}).join("")
+ +'</div></div>'
+ +'<section class="sec"><div class="wrap"><p class="eyebrow rv">The Collection</p><h2 class="rv">A vehicle for <em>every occasion</em></h2><p class="lead rv">From efficient city cars to flagship luxury and seven-seat family travel — one fleet, one standard of preparation and care.</p>'
+ +'<div class="catgrid">'+CATEGORIES.map(function(c,i){
+   return '<button class="catcard" data-catgo="'+c.id+'" aria-label="Browse '+esc(c.name)+'"><img src="'+c.img+'" alt="'+esc(c.name)+'" loading="eager"><span class="cc"><h3>'+esc(c.name)+'</h3><p>'+esc(c.blurb)+'</p><span class="go">View Vehicles →</span></span></button>';
+ }).join("")
+ +'<a class="catcard" href="#/fleet" style="display:block"><img src="__IMGS[k12]" alt="Ford Mustang sports car" loading="eager"><span class="cc"><h3>Entire Fleet</h3><p>Browse every category in one place</p><span class="go">View All →</span></span></a>'
+ +'</div></div></section>'
+ +'<section class="sec" style="background:var(--bg2);border-block:1px solid var(--line2)"><div class="wrap">'
+ +'<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><div><p class="eyebrow rv">Featured Vehicles</p><h2 class="rv">Signature <em>fleet highlights</em></h2><p class="lead rv">Representative fleet examples — final models and rates to be confirmed with the client\'s actual fleet.</p></div><a class="btn btn-ghost" href="#/fleet">View Full Fleet</a></div>'
+ +'<div class="fleetgrid">'+featured.map(vcard).join("")+'</div></div></section>'
+ +'<section class="sec"><div class="wrap split"><div class="imgwrap"><img src="__IMGS[k17]" alt="Chauffeur opening the door of a luxury car for a passenger" loading="eager"></div>'
+ +'<div><p class="eyebrow rv">The Aurum Standard</p><h2 class="rv">Rental, elevated to a <em>service</em></h2>'
+ +'<p class="lead rv" style="margin-bottom:26px">We believe collecting a rental car should feel like checking into a fine hotel — anticipated, effortless and quietly luxurious. Every vehicle is prepared to one standard, every booking handled by people who care about the details.</p>'
+ +'<ul class="ticklist rv"><li>Vehicles valeted, inspected and fuelled before every hire</li><li>Flight-aware airport collection and hotel delivery</li><li>Clear daily, weekly and monthly rate structure</li><li>Support before, during and after your journey</li></ul>'
+ +'<div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-gold" href="#/about">About Aurum Drive</a><a class="btn btn-ghost" href="#/service/chauffeur">Chauffeur Services</a></div>'
+ +'</div></div></section>'
+ +'<section class="sec" style="background:var(--bg2);border-block:1px solid var(--line2)"><div class="wrap"><p class="eyebrow c rv">Why Choose Us</p><h2 class="rv" style="text-align:center">Trusted for the <em>journey ahead</em></h2>'+whyCards()+'</div></section>'
+ +'<section class="sec"><div class="wrap"><p class="eyebrow rv">Rental Services</p><h2 class="rv">More than a car — <em>a complete service</em></h2><p class="lead rv">Airport arrivals, chauffeur hire, corporate accounts and long-term arrangements, all handled by one dedicated team.</p>'+serviceCards(SERVICES)+'</div></section>'
+ +'<section class="sec" style="background:var(--bg2);border-block:1px solid var(--line2)"><div class="wrap"><p class="eyebrow c rv">How It Works</p><h2 class="rv" style="text-align:center">On the road in <em>four steps</em></h2>'+stepsHtml()+'</div></section>'
+ +'<section class="sec"><div class="wrap"><p class="eyebrow c rv">Customer Experience</p><h2 class="rv" style="text-align:center">What drivers <em>will say</em></h2><p class="lead rv" style="text-align:center;margin:0 auto">Sample testimonials shown for layout — to be replaced with verified customer reviews.</p>'+testimonials()
+ +'<div style="margin-top:90px"><p class="eyebrow c rv">Questions</p><h2 class="rv" style="text-align:center">Frequently asked <em>questions</em></h2>'+faqHtml()+'</div>'
+ +'<div class="ctaband" style="margin-top:90px"><img src="__IMGS[k4]" alt="Porsche 911 sports car in dramatic light" loading="eager"><div class="in"><p class="eyebrow">Begin Your Journey</p><h2>Your car is <em>waiting</em></h2><p class="lead" style="margin-bottom:28px">Choose your vehicle, set your dates, and let us handle everything else.</p><div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-gold" href="#/fleet">Book Your Car</a><a class="btn btn-ghost" href="#/contact">Talk to Our Team</a></div></div></div>'
+ +'</div></section>';
+}
+function pageHero(eyebrow,title,lead,img){
+ return '<section class="pagehero"><img class="bgimg" src="'+img+'" alt="" loading="eager"><div class="wrap"><p class="crumbs"><a href="#/">Home</a> &nbsp;/&nbsp; '+esc(eyebrow)+'</p><h1>'+title+'</h1><p class="lead">'+lead+'</p></div></section>';
+}
+function viewFleet(){
+ var cat=state.fleetCat;
+ var list=VEHICLES.filter(function(v){return cat==="all"||v.cat===cat});
+ var banner="";
+ if(state.search){
+  var s=state.search;
+  banner='<div class="searchbanner"><div><b style="font-family:var(--serif);font-size:19px">Your search</b><div style="color:var(--mut);font-size:14px">'+esc(s.loc)+' · '+fmtDate(s.pdate)+' '+esc(s.ptime)+' → '+fmtDate(s.rdate)+' '+esc(s.rtime)+' · '+daysBetween(s.pdate,s.rdate)+' day(s) · '+(s.cat==="all"?"All categories":esc(catName(s.cat)))+'</div></div><button class="btn btn-ghost btn-sm" id="clearsearch">Clear Search</button></div>';
+ }
+ return pageHero("Our Fleet","Explore <em>Our Fleet</em>","Sixteen representative vehicles across seven categories. Models shown are fleet examples — final fleet and rates to be confirmed.",__IMGS["k11"])
+ +'<section class="sec" style="padding-top:30px"><div class="wrap">'+banner
+ +'<div class="chips" role="group" aria-label="Filter fleet by category">'
+ +'<button class="chip '+(cat==="all"?"on":"")+'" data-chip="all">All Vehicles</button>'
+ +CATEGORIES.map(function(c){return '<button class="chip '+(cat===c.id?"on":"")+'" data-chip="'+c.id+'">'+esc(c.name)+'</button>'}).join("")
+ +'</div><p style="color:var(--mut2);font-size:14px" id="fleetcount">Showing '+list.length+' of '+VEHICLES.length+' vehicles</p>'
+ +'<div class="fleetgrid" id="fleetgrid">'+list.map(vcard).join("")+'</div>'
+ +(list.length===0?'<div class="notebox" style="margin-top:30px">No vehicles in this category yet — please enquire and we will source the right car for you.</div>':"")
+ +'<div class="notebox" style="margin-top:36px"><b style="color:var(--gold2)">Please note:</b> vehicle models are representative fleet examples and all rates are shown as “Rate to be confirmed” until the client\'s final fleet and pricing are supplied. Availability shown is indicative for this concept.</div>'
+ +'</div></section>';
+}
+function viewVehicle(id){
+ var v=veh(id); if(!v)return viewFleet();
+ var t=new Date(),p=dstr(new Date(t.getTime()+86400000)),r=dstr(new Date(t.getTime()+4*86400000));
+ var related=VEHICLES.filter(function(x){return x.cat===v.cat&&x.id!==v.id}).concat(VEHICLES.filter(function(x){return x.cat!==v.cat})).slice(0,3);
+ return '<section class="pagehero" style="padding-bottom:40px"><img class="bgimg" src="'+v.img+'" alt="" loading="eager"><div class="wrap">'
+ +'<p class="crumbs"><a href="#/">Home</a> &nbsp;/&nbsp; <a href="#/fleet">Our Fleet</a> &nbsp;/&nbsp; '+esc(v.name)+'</p>'
+ +'<h1>'+esc(v.name)+'</h1><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag">'+esc(catName(v.cat))+'</span><span class="tag">'+(v.avail==="enquire"?"Available to enquire":"On request")+'</span><span class="tag">Fleet example — to be confirmed</span></div>'
+ +'</div></section>'
+ +'<section class="sec" style="padding-top:36px"><div class="wrap vd"><div>'
+ +'<div class="gallery"><div class="main"><img id="galmain" class="crop1" src="'+v.img+'" alt="'+esc(v.name)+' gallery image" loading="eager"></div>'
+ +'<div class="thumbs">'+[1,2,3].map(function(n){return '<button data-crop="'+n+'" class="'+(n===1?"on":"")+'" aria-label="Gallery view '+n+'"><img src="'+v.img+'" alt="" loading="eager" style="'+(n===2?"object-position:left center":n===3?"object-position:right center":"")+'"></button>'}).join("")+'</div>'
+ +'<p style="color:var(--mut2);font-size:12.5px;margin-top:10px">Gallery shows detail crops of the example vehicle photography. Full photography of the final fleet vehicle to be supplied.</p></div>'
+ +'<h2 style="font-size:34px;margin-top:40px">About this <em>vehicle</em></h2><p class="lead" style="max-width:none">'+esc(v.desc)+'</p>'
+ +'<div class="specgrid">'
+ +[["Transmission",v.trans],["Passengers",v.seats+" seats"],["Fuel Type",v.fuel],["Doors",v.doors],["Luggage",v.bags+" large bags"],["Air Conditioning","Climate control"],["Connectivity","Bluetooth & USB"],["Driver Assistance","Cruise & parking sensors"],["Specification","Final spec to be confirmed"]]
+ .map(function(s){return '<div><small>'+s[0]+'</small><b>'+esc(String(s[1]))+'</b></div>'}).join("")
+ +'</div>'
+ +'<div class="panel" style="margin-top:30px"><h3>Rental Pricing</h3><table class="rates"><tr><th>Duration</th><th>Includes</th><th>Rate</th></tr>'
+ +'<tr><td>Daily</td><td>Standard cover, support</td><td>Rate to be confirmed</td></tr>'
+ +'<tr><td>Weekly</td><td>Standard cover, support, better value</td><td>Rate to be confirmed</td></tr>'
+ +'<tr><td>Monthly</td><td>Long-term arrangement, maintenance</td><td>Rate to be confirmed</td></tr></table>'
+ +'<p style="color:var(--mut2);font-size:13px;margin-top:14px">Deposit, mileage allowance and excess details to be confirmed and published before launch. No hidden charges — the confirmed rate will be the rate you pay.</p></div>'
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px" class="vd-cols">'
+ +'<div class="panel"><h3>Rental Requirements</h3><ul class="ticklist"><li>Valid driving licence (minimum holding period to be confirmed)</li><li>Minimum driver age to be confirmed for this category</li><li>Payment card in the main driver\'s name</li><li>Photo identification at collection</li></ul></div>'
+ +'<div class="panel"><h3>Included &amp; Insurance</h3><ul class="ticklist"><li>Standard insurance cover included</li><li>Breakdown assistance included</li><li>Optional Full Protection Package available</li><li>Excess amount to be confirmed</li></ul></div></div>'
+ +'<div class="panel" style="margin-top:20px"><h3>Additional Services &amp; Extras</h3><div style="display:grid;gap:12px">'
+ +EXTRAS.map(function(e){return '<div class="sumrow" style="border-bottom:1px solid var(--line2)"><span><b style="color:var(--ink)">'+esc(e.name)+'</b><br><small>'+esc(e.desc)+'</small></span><b style="color:var(--gold2)">Price TBC</b></div>'}).join("")
+ +'</div><a class="btn btn-ghost btn-sm" href="#/booking/'+v.id+'" style="margin-top:18px">Add Extras in Booking</a></div>'
+ +'<h2 style="font-size:32px;margin-top:46px">Customer <em>reviews</em></h2>'+testimonials().replace('class="tgrid"','class="tgrid" style="grid-template-columns:1fr 1fr"')
+ +'</div>'
+ +'<aside class="panel sticky"><h3>Book This Vehicle</h3>'
+ +'<div class="price" style="margin-top:0"><small>Daily rate</small><b>Rate to be confirmed</b></div>'
+ +'<form id="vdform" novalidate><div class="fld" style="margin-bottom:14px"><label for="vd-loc">Pickup Location</label><select id="vd-loc">'+locOptions(state.search&&state.search.loc)+'</select><p class="ferr">Please select a pickup location.</p></div>'
+ +'<div class="fld" style="margin-bottom:14px"><label>Pickup Date &amp; Time</label><div class="dt"><input type="date" id="vd-pdate" value="'+((state.search&&state.search.pdate)||p)+'" aria-label="Pickup date"><input type="time" id="vd-ptime" value="'+((state.search&&state.search.ptime)||"10:00")+'" aria-label="Pickup time"></div></div>'
+ +'<div class="fld" style="margin-bottom:14px"><label>Return Date &amp; Time</label><div class="dt"><input type="date" id="vd-rdate" value="'+((state.search&&state.search.rdate)||r)+'" aria-label="Return date"><input type="time" id="vd-rtime" value="'+((state.search&&state.search.rtime)||"10:00")+'" aria-label="Return time"></div><p class="ferr" id="vd-err">Return must be after pickup.</p></div>'
+ +'<button class="btn btn-gold" type="submit" style="width:100%">Book Now</button>'
+ +'<a class="btn btn-ghost" href="#/contact" style="width:100%;margin-top:10px">Enquire Instead</a>'
+ +'<p style="color:var(--mut2);font-size:12.5px;margin-top:14px;text-align:center">Concept demo — no payment is taken and nothing is booked.</p></form>'
+ +'<div style="border-top:1px solid var(--line2);margin-top:20px;padding-top:18px"><ul class="ticklist"><li>Flexible cancellation — terms to be confirmed</li><li>Airport &amp; hotel delivery available</li><li>WhatsApp support — number to be confirmed</li></ul></div>'
+ +'</aside></div>'
+ +'<div class="wrap" style="margin-top:80px"><p class="eyebrow rv">You May Also Like</p><h2 class="rv" style="font-size:36px">More from the <em>fleet</em></h2><div class="fleetgrid">'+related.map(vcard).join("")+'</div></div>'
+ +'</section>';
+}
+function viewServices(){
+ return pageHero("Rental Services","Rental <em>Services</em>","Airport rentals, chauffeur hire, corporate accounts and long-term arrangements — one team, one standard.",__IMGS["k17"])
+ +'<section class="sec" style="padding-top:30px"><div class="wrap">'+serviceCards(SERVICES)
+ +'<div class="ctaband" style="margin-top:70px"><img src="__IMGS[k16]" alt="Luxury car at a premium hotel entrance at night" loading="eager"><div class="in"><p class="eyebrow">Not Sure What You Need?</p><h2>Tell us about <em>your journey</em></h2><p class="lead" style="margin-bottom:26px">Share your dates and plans and our team will recommend the right vehicle and service.</p><a class="btn btn-gold" href="#/contact">Make an Enquiry</a></div></div>'
+ +'</div></section>';
+}
+function viewService(id){
+ var s=SERVICES.filter(function(x){return x.id===id})[0]; if(!s)return viewServices();
+ var others=SERVICES.filter(function(x){return x.id!==id}).slice(0,3);
+ return pageHero(s.name,s.name.replace(/(\S+)$/,"<em>$1</em>"),esc(s.desc),s.img)
+ +'<section class="sec" style="padding-top:30px"><div class="wrap split">'
+ +'<div class="imgwrap"><img src="'+s.img+'" alt="'+esc(s.name)+'" loading="eager"></div>'
+ +'<div><span class="tag">'+esc(s.tag)+'</span><h2 style="font-size:38px">What is <em>included</em></h2>'
+ +'<ul class="ticklist" style="margin:8px 0 28px">'+s.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ul>'
+ +'<div class="notebox" style="margin-bottom:28px">Service details, coverage areas and rates are to be confirmed by the client. Send an enquiry and we will respond with confirmed availability and pricing.</div>'
+ +'<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-gold" href="#/contact?service='+s.id+'">Enquire About This Service</a><a class="btn btn-ghost" href="#/fleet">Browse the Fleet</a></div>'
+ +'</div></div>'
+ +'<div class="wrap" style="margin-top:84px"><p class="eyebrow rv">Explore More</p><h2 class="rv" style="font-size:36px">Other <em>services</em></h2>'+serviceCards(others)+'</div>'
+ +'</section>';
+}
+function viewAbout(){
+ return pageHero("About Us","About <em>Aurum Drive</em>","A new premium car rental company built on a simple belief: collecting a car should feel as good as driving it.",__IMGS["k18"])
+ +'<section class="sec" style="padding-top:30px"><div class="wrap split">'
+ +'<div><p class="eyebrow rv">Our Story</p><h2 class="rv">A new name, an <em>old standard</em></h2>'
+ +'<p class="lead rv" style="margin-bottom:18px">AURUM DRIVE is the placeholder brand for a new premium car rental company preparing to launch. The name, identity and story on this page are ready to be replaced with the client\'s own — what will not change is the standard behind them.</p>'
+ +'<p class="lead rv">From economy cars to flagship luxury, every rental is prepared, presented and supported to one level of care: the level we would expect as customers ourselves.</p>'
+ +'<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn btn-gold" href="#/fleet">Explore the Fleet</a><a class="btn btn-ghost" href="#/contact">Contact Us</a></div></div>'
+ +'<div class="imgwrap"><img src="__IMGS[k3]" alt="Luxury Mercedes-Benz S-Class prepared for rental" loading="eager"></div></div>'
+ +'<div class="wrap" style="margin-top:84px"><p class="eyebrow c rv">Our Values</p><h2 class="rv" style="text-align:center">What we <em>stand for</em></h2>'+whyCards()+'</div>'
+ +'<div class="wrap" style="margin-top:84px"><p class="eyebrow c rv">How It Works</p><h2 class="rv" style="text-align:center">Simple, from <em>start to finish</em></h2>'+stepsHtml()+'</div>'
+ +'</section>';
+}
+function viewContact(params){
+ var svc=params&&params.get("service");
+ var sObj=svc?SERVICES.filter(function(x){return x.id===svc})[0]:null;
+ return pageHero("Contact","Contact <em>Us</em>","Questions about a vehicle, a service or an existing enquiry — our team is here to help.",__IMGS["k13"])
+ +'<section class="sec" style="padding-top:30px"><div class="wrap vd">'
+ +'<div class="panel"><h3>Send an Enquiry</h3><div id="contactzone">'
+ +'<form id="contactform" novalidate><div class="formgrid">'
+ +'<div class="fld"><label for="c-name">Full Name *</label><input id="c-name" autocomplete="name" placeholder="Your name"><p class="ferr">Please enter your name.</p></div>'
+ +'<div class="fld"><label for="c-email">Email *</label><input id="c-email" type="email" autocomplete="email" placeholder="you@example.com"><p class="ferr">Please enter a valid email address.</p></div>'
+ +'<div class="fld"><label for="c-phone">Phone</label><input id="c-phone" type="tel" autocomplete="tel" placeholder="+44 ..."><p class="ferr">Please enter a valid phone number.</p></div>'
+ +'<div class="fld"><label for="c-topic">Enquiry Type</label><select id="c-topic">'
+ +["General enquiry","Vehicle booking","Airport rental","Chauffeur services","Long-term rental","Corporate account","Luxury vehicle hire","Business travel"].map(function(o){return '<option '+(sObj&&o.toLowerCase().indexOf(sObj.id.replace("hire",""))>-1?"selected":"")+'>'+o+'</option>'}).join("")
+ +'</select></div>'
+ +'<div class="fld full"><label for="c-msg">Message *</label><textarea id="c-msg" rows="5" placeholder="Tell us about your journey — dates, vehicle, location...">'+(sObj?esc("Hello, I would like to enquire about "+sObj.name+". "):"")+'</textarea><p class="ferr">Please write a short message (at least 10 characters).</p></div>'
+ +'</div><button class="btn btn-gold" type="submit" style="margin-top:22px">Send Enquiry</button>'
+ +'<p style="color:var(--mut2);font-size:12.5px;margin-top:14px">Concept demo form — submissions are not sent anywhere yet.</p></form></div></div>'
+ +'<aside><div class="panel" style="margin-bottom:20px"><h3>Contact Details</h3>'
+ +'<div class="sumrow"><span>Phone</span><b>To be confirmed</b></div>'
+ +'<div class="sumrow"><span>Email</span><b>To be confirmed</b></div>'
+ +'<div class="sumrow"><span>WhatsApp</span><b>To be confirmed</b></div>'
+ +'<div class="sumrow"><span>Office</span><b>Address to be confirmed</b></div>'
+ +'<div class="sumrow" style="border:none"><span>Opening hours</span><b>To be confirmed</b></div></div>'
+ +'<div class="panel" style="margin-bottom:20px"><h3>Pickup Locations</h3><ul class="ticklist">'+LOCATIONS.map(function(l){return '<li>'+esc(l)+'</li>'}).join("")+'</ul></div>'
+ +'<div class="notebox"><b style="color:var(--gold2)">Existing booking?</b><br>Use <a href="#/my-booking" style="text-decoration:underline">My Booking</a> to view or manage a reservation with your reference number.</div>'
+ +'</aside></div></section>';
+}
+function viewMyBooking(){
+ return pageHero("My Booking","My <em>Booking</em>","View or manage your reservation using your booking reference and the email address used to book.",__IMGS["k5"])
+ +'<section class="sec" style="padding-top:30px"><div class="wrap" style="max-width:760px">'
+ +'<div class="panel"><h3>Find Your Booking</h3><div id="mbzone">'
+ +'<form id="mbform" novalidate><div class="formgrid">'
+ +'<div class="fld"><label for="mb-ref">Booking Reference *</label><input id="mb-ref" placeholder="e.g. AD-XXXXXX" style="text-transform:uppercase"><p class="ferr">Please enter your booking reference.</p></div>'
+ +'<div class="fld"><label for="mb-email">Email Address *</label><input id="mb-email" type="email" placeholder="you@example.com"><p class="ferr">Please enter a valid email address.</p></div>'
+ +'</div><button class="btn btn-gold" type="submit" style="margin-top:22px">Retrieve Booking</button>'
+ +'<p style="color:var(--mut2);font-size:12.5px;margin-top:14px">Demo lookup — this concept has no live booking system, so no real reservations can be retrieved. Complete the demo booking flow to generate a reference you can look up here.</p></form></div></div>'
+ +'<div class="notebox" style="margin-top:22px">Need help with a booking? <a href="#/contact" style="text-decoration:underline">Contact our team</a> — phone and WhatsApp details to be confirmed.</div>'
+ +'</div></section>';
+}
+function viewLegal(kind){
+ var docs={
+  privacy:["Privacy Policy","How personal information will be handled once the live service launches.",[
+   ["Information we collect","When you make an enquiry or booking, we will collect the details needed to provide the rental — name, contact details, driving licence information and payment details processed by our payment provider."],
+   ["How we use it","To manage your booking, verify eligibility to rent, provide customer support, and meet legal and insurance obligations. Marketing communications only with your consent."],
+   ["Your rights","You will be able to request access to, correction of, or deletion of your personal data, subject to legal retention requirements. Full details and the data controller's identity are to be confirmed before launch."]]],
+  terms:["Terms & Conditions","The terms that will govern use of this website and rental services.",[
+   ["Bookings","A booking is confirmed only when you receive a confirmation reference and any required payment or deposit is taken. Vehicle models are subject to availability; an equivalent or upgraded vehicle may be supplied."],
+   ["Driver eligibility","Drivers must meet the minimum age and licence requirements for their vehicle category, to be confirmed and published here before launch."],
+   ["This concept","This website is a design concept. No bookings are taken, no payments are processed and no contract is formed through this demo."]]],
+  rental:["Rental Policy","Rental conditions, insurance and return requirements in detail.",[
+   ["Collection & return","Vehicles are supplied clean, inspected and with the agreed fuel level, and should be returned in the same condition. Late return charges, if any, are to be confirmed."],
+   ["Insurance & excess","Standard cover is included with every rental. The excess amount, exclusions and optional Full Protection Package terms are to be confirmed and published here."],
+   ["Fuel, mileage & charges","Fuel policy, mileage allowance and any additional charges (additional driver, child seat, delivery) are to be confirmed. All confirmed charges will be shown before you book — no hidden fees."],
+   ["Cancellation","Cancellation and amendment terms are to be confirmed and will be stated clearly at the point of booking."]]]
+ };
+ var d=docs[kind]||docs.privacy;
+ return pageHero("Legal",d[0].replace(/(\S+)$/,"<em>$1</em>"),d[1],__IMGS["k14"])
+ +'<section class="sec legal" style="padding-top:20px"><div class="wrap" style="max-width:840px">'
+ +'<div class="notebox">Draft policy wording for concept purposes — final legal text to be supplied and approved by the client before launch.</div>'
+ +d[2].map(function(s){return '<h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>'}).join("")
+ +'<div style="margin-top:44px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="#/legal/privacy">Privacy Policy</a><a class="btn btn-ghost btn-sm" href="#/legal/terms">Terms &amp; Conditions</a><a class="btn btn-ghost btn-sm" href="#/legal/rental">Rental Policy</a></div>'
+ +'</div></section>';
+}
+/* ============ BOOKING FLOW ============ */
+function newBooking(vehicleId){
+ var t=new Date();
+ var s=state.search||{};
+ return {step:1,vehicle:vehicleId||"sclass",
+  loc:s.loc||"",rloc:s.loc||"",
+  pdate:s.pdate||dstr(new Date(t.getTime()+86400000)),ptime:s.ptime||"10:00",
+  rdate:s.rdate||dstr(new Date(t.getTime()+4*86400000)),rtime:s.rtime||"10:00",
+  extras:{},name:"",email:"",phone:"",licence:"",age:false,notes:"",ref:null};
+}
+function stepsBar(step){
+ var names=["Vehicle & Dates","Extras","Driver Details","Summary"];
+ return '<div class="stepsbar">'+names.map(function(n,i){
+  var k=i+1;return '<div class="'+(k===step?"on":k<step?"done":"")+'"><b>'+(k<step?"✓":k)+'</b>'+n+'</div>';
+ }).join("")+'</div>';
+}
+function bookingSummary(b){
+ var v=veh(b.vehicle);var days=daysBetween(b.pdate,b.rdate);
+ var ex=EXTRAS.filter(function(e){return b.extras[e.id]});
+ return '<div class="panel sticky"><img src="'+v.img+'" alt="'+esc(v.name)+'" loading="eager" style="border-radius:14px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:18px">'
+ +'<h3 style="margin-bottom:4px">'+esc(v.name)+'</h3><p style="color:var(--mut2);font-size:13px;margin-bottom:14px">'+esc(catName(v.cat))+' · '+esc(v.trans)+' · '+v.seats+' seats · '+esc(v.fuel)+'</p>'
+ +'<div class="sumrow"><span>Pickup</span><b>'+esc(b.loc||"To be selected")+'<br><small style="color:var(--mut)">'+fmtDate(b.pdate)+' · '+esc(b.ptime)+'</small></b></div>'
+ +'<div class="sumrow"><span>Return</span><b>'+esc(b.rloc||b.loc||"To be selected")+'<br><small style="color:var(--mut)">'+fmtDate(b.rdate)+' · '+esc(b.rtime)+'</small></b></div>'
+ +'<div class="sumrow"><span>Rental duration</span><b>'+days+' day(s)</b></div>'
+ +'<div class="sumrow"><span>Extras</span><b>'+(ex.length?ex.map(function(e){return esc(e.name)}).join("<br>"):"None selected")+'</b></div>'
+ +'<div class="sumrow"><span>Rental rate</span><b style="color:var(--gold2)">Rate to be confirmed</b></div>'
+ +'<div class="sumrow" style="border:none"><span>Due today</span><b style="color:var(--gold2)">Nothing — demo</b></div>'
+ +'<p style="color:var(--mut2);font-size:12.5px;margin-top:12px">Final pricing, deposit and payment will be confirmed before any real booking is taken.</p></div>';
+}
+function viewBooking(vehicleId){
+ if(!state.booking||(state.booking.ref&&state.booking.step!==5)||(vehicleId&&state.booking.vehicle!==vehicleId&&!state.booking.selecting)){
+   state.booking=newBooking(vehicleId);
+ }
+ if(state.booking)state.booking.selecting=false;
+ var b=state.booking, v=veh(b.vehicle);
+ var body="";
+ if(b.step===1){
+  body='<div class="panel"><h3>Vehicle &amp; Rental Dates</h3><form id="bk1" novalidate><div class="formgrid">'
+  +'<div class="fld full"><label for="bk-veh">Selected Vehicle</label><select id="bk-veh">'
+  +CATEGORIES.map(function(c){return '<optgroup label="'+esc(c.name)+'">'+VEHICLES.filter(function(x){return x.cat===c.id}).map(function(x){return '<option value="'+x.id+'" '+(x.id===b.vehicle?"selected":"")+'>'+esc(x.name)+' — '+x.seats+' seats, '+esc(x.trans)+'</option>'}).join("")+'</optgroup>'}).join("")
+  +'</select></div>'
+  +'<div class="fld"><label for="bk-loc">Pickup Location *</label><select id="bk-loc">'+locOptions(b.loc)+'</select><p class="ferr">Please select a pickup location.</p></div>'
+  +'<div class="fld"><label for="bk-rloc">Return Location</label><select id="bk-rloc"><option value="">Same as pickup</option>'+LOCATIONS.map(function(l){return '<option '+(b.rloc===l?"selected":"")+'>'+esc(l)+'</option>'}).join("")+'</select></div>'
+  +'<div class="fld"><label>Pickup Date &amp; Time *</label><div class="dt"><input type="date" id="bk-pdate" value="'+b.pdate+'" aria-label="Pickup date"><input type="time" id="bk-ptime" value="'+b.ptime+'" aria-label="Pickup time"></div><p class="ferr">Please choose a pickup date.</p></div>'
+  +'<div class="fld"><label>Return Date &amp; Time *</label><div class="dt"><input type="date" id="bk-rdate" value="'+b.rdate+'" aria-label="Return date"><input type="time" id="bk-rtime" value="'+b.rtime+'" aria-label="Return time"></div><p class="ferr" id="bk-derr">Return must be after pickup.</p></div>'
+  +'</div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn btn-gold" type="submit">Continue to Extras →</button><a class="btn btn-ghost" href="#/vehicle/'+v.id+'">Back to Vehicle</a></div></form></div>';
+ }else if(b.step===2){
+  body='<div class="panel"><h3>Enhance Your Rental</h3><p style="color:var(--mut);margin-bottom:22px">Optional extras — prices to be confirmed, added to your final quote before payment.</p>'
+  +'<div class="extras">'+EXTRAS.map(function(e){
+    return '<label class="extra"><input type="checkbox" aria-label="'+esc(e.name)+'" data-extra="'+e.id+'" '+(b.extras[e.id]?"checked":"")+'><span><b>'+esc(e.name)+'</b><small>'+esc(e.desc)+'</small></span><span class="pr">Price TBC</span></label>';
+  }).join("")+'</div>'
+  +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><button class="btn btn-ghost" data-bkback>← Back</button><button class="btn btn-gold" id="bk2next">Continue to Driver Details →</button></div></div>';
+ }else if(b.step===3){
+  body='<div class="panel"><h3>Driver Details</h3><form id="bk3" novalidate><div class="formgrid">'
+  +'<div class="fld"><label for="bk-name">Main Driver Full Name *</label><input id="bk-name" value="'+esc(b.name)+'" autocomplete="name" placeholder="As shown on licence"><p class="ferr">Please enter the driver\'s full name.</p></div>'
+  +'<div class="fld"><label for="bk-email">Email Address *</label><input id="bk-email" type="email" value="'+esc(b.email)+'" autocomplete="email" placeholder="you@example.com"><p class="ferr">Please enter a valid email address.</p></div>'
+  +'<div class="fld"><label for="bk-phone">Phone Number *</label><input id="bk-phone" type="tel" value="'+esc(b.phone)+'" autocomplete="tel" placeholder="+44 ..."><p class="ferr">Please enter a valid phone number.</p></div>'
+  +'<div class="fld"><label for="bk-lic">Driving Licence Number</label><input id="bk-lic" value="'+esc(b.licence)+'" placeholder="Optional in this demo"><p class="ferr"></p></div>'
+  +'<div class="fld full"><label for="bk-notes">Additional Requests</label><textarea id="bk-notes" rows="3" placeholder="Flight number, child seat age, delivery address...">'+esc(b.notes)+'</textarea></div>'
+  +'<div class="fld full"><label class="extra" style="align-items:center"><input type="checkbox" id="bk-age" '+(b.age?"checked":"")+'><span><b>I confirm the main driver meets the age and licence requirements</b><small>Exact minimum age and licence holding period to be confirmed for this category.</small></span></label><p class="ferr">Please confirm driver eligibility to continue.</p></div>'
+  +'</div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn btn-ghost" type="button" data-bkback>← Back</button><button class="btn btn-gold" type="submit">Review Booking →</button></div></form></div>';
+ }else if(b.step===4){
+  var ex=EXTRAS.filter(function(e){return b.extras[e.id]});
+  body='<div class="panel"><h3>Review Your Booking</h3>'
+  +'<div class="sumrow"><span>Vehicle</span><b>'+esc(v.name)+' ('+esc(catName(v.cat))+')</b></div>'
+  +'<div class="sumrow"><span>Pickup</span><b>'+esc(b.loc)+' — '+fmtDate(b.pdate)+' at '+esc(b.ptime)+'</b></div>'
+  +'<div class="sumrow"><span>Return</span><b>'+esc(b.rloc||b.loc)+' — '+fmtDate(b.rdate)+' at '+esc(b.rtime)+'</b></div>'
+  +'<div class="sumrow"><span>Duration</span><b>'+daysBetween(b.pdate,b.rdate)+' day(s)</b></div>'
+  +'<div class="sumrow"><span>Extras</span><b>'+(ex.length?ex.map(function(e){return esc(e.name)}).join(", "):"None")+'</b></div>'
+  +'<div class="sumrow"><span>Main driver</span><b>'+esc(b.name)+'</b></div>'
+  +'<div class="sumrow"><span>Email</span><b>'+esc(b.email)+'</b></div>'
+  +'<div class="sumrow"><span>Phone</span><b>'+esc(b.phone)+'</b></div>'
+  +(b.notes?'<div class="sumrow"><span>Requests</span><b>'+esc(b.notes)+'</b></div>':"")
+  +'<div class="sumrow"><span>Rental rate</span><b style="color:var(--gold2)">Rate to be confirmed</b></div>'
+  +'<div class="sumrow" style="border:none"><span>Due today</span><b style="color:var(--gold2)">Nothing — concept demo</b></div>'
+  +'<div class="notebox" style="margin:20px 0">This is a concept demonstration. Confirming below generates a demo reference only — <b>nothing will be booked, reserved or charged</b>, and no details are sent anywhere.</div>'
+  +'<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-ghost" data-bkback>← Back</button><button class="btn btn-gold" id="bkconfirm">Confirm Demo Booking</button></div></div>';
+ }else{
+  body='<div class="panel success"><div class="ring">✓</div><p class="eyebrow c">Demo Confirmation</p>'
+  +'<h2 style="font-size:38px">Thank you, <em>'+esc(b.name.split(" ")[0]||"driver")+'</em></h2>'
+  +'<p class="lead" style="margin:0 auto">Your demo booking reference is</p><div class="refcode">'+esc(b.ref)+'</div>'
+  +'<p class="lead" style="margin:0 auto 8px">'+esc(v.name)+' · '+fmtDate(b.pdate)+' → '+fmtDate(b.rdate)+'<br>'+esc(b.loc)+'</p>'
+  +'<div class="notebox" style="max-width:560px;margin:22px auto;text-align:left">This is a concept demonstration — <b>nothing has been booked, reserved or charged</b>, and no confirmation email has been sent. In the live service, this reference would manage your booking in My Booking.</div>'
+  +'<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-gold" href="#/my-booking">Try My Booking Lookup</a><a class="btn btn-ghost" href="#/fleet">Browse More Vehicles</a></div></div>';
+ }
+ return pageHero("Booking","Reserve <em>Your Vehicle</em>","A seamless four-step booking journey — demonstrated end to end in this concept.",v.img)
+ +'<section class="sec" style="padding-top:10px"><div class="wrap">'+(b.step<=4?stepsBar(b.step):"")
+ +'<div class="vd" style="grid-template-columns:1.5fr .9fr" id="bkgrid"><div>'+body+'</div><aside>'+bookingSummary(b)+'</aside></div>'
+ +'</div></section>';
+}
+/* ============ CHROME ============ */
+function renderChrome(route){
+ document.getElementById("mainnav").innerHTML=NAV.map(function(n){
+  var on=(n[1]==="#/"&&route==="/")||(n[1]!=="#/"&&route.indexOf(n[1].slice(1))===0);
+  return '<a href="'+n[1]+'" class="'+(on?"on":"")+'" '+(n[0]==="My Booking"?'style="border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--gold2)"':"")+'>'+n[0]+'</a>';
+ }).join("");
+ document.getElementById("mlinks").innerHTML=NAV.map(function(n){return '<a href="'+n[1]+'">'+n[0]+'<span>→</span></a>'}).join("");
+ document.getElementById("ftr").innerHTML=
+ '<div class="wrap"><div class="fgrid">'
+ +'<div><a class="logo" href="#/"><span class="mark"><span>A</span></span><span class="word"><b>AURUM DRIVE</b><small>Premium Car Rental</small></span></a>'
+ +'<p class="fabout">Premium car rental for business, leisure and special occasions. AURUM DRIVE is a placeholder brand for this concept, ready to be replaced with the client\'s identity.</p>'
+ +'<div class="socials"><a href="#/contact" aria-label="Instagram — to be confirmed">IG</a><a href="#/contact" aria-label="Facebook — to be confirmed">FB</a><a href="#/contact" aria-label="X — to be confirmed">X</a><a href="#/contact" aria-label="LinkedIn — to be confirmed">IN</a></div>'
+ +'<p style="color:var(--mut2);font-size:12px;margin-top:12px">Social profiles to be confirmed</p></div>'
+ +'<div><h4>Our Fleet</h4><ul>'+CATEGORIES.map(function(c){return '<li><a href="#/fleet" data-catgo="'+c.id+'">'+esc(c.name)+'</a></li>'}).join("")+'</ul></div>'
+ +'<div><h4>Rental Services</h4><ul>'+SERVICES.map(function(s){return '<li><a href="#/service/'+s.id+'">'+esc(s.name)+'</a></li>'}).join("")+'</ul></div>'
+ +'<div><h4>Contact</h4><ul><li>Office address — to be confirmed</li><li>Phone — to be confirmed</li><li>Email — to be confirmed</li><li>WhatsApp — to be confirmed</li><li><a href="#/my-booking">My Booking</a></li><li><a href="#/contact">Send an Enquiry</a></li></ul></div>'
+ +'</div></div>'
+ +'<div class="fbottom"><div class="wrap"><span>© 2026 Aurum Drive · Concept</span><nav aria-label="Legal"><a href="#/legal/privacy">Privacy</a><a href="#/legal/terms">Terms</a><a href="#/legal/rental">Rental Policy</a></nav></div></div>';
+}
+/* ============ VALIDATION HELPERS ============ */
+function mark(id,bad){var el=document.getElementById(id);if(!el)return;var f=el.closest(".fld");if(f)f.classList.toggle("bad",!!bad);return !bad}
+function validEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)}
+function validPhone(s){return s.replace(/[\s()+-]/g,"").length>=7&&/^[+\d][\d\s()+-]*$/.test(s)}
+function datesOk(pd,pt,rd,rt){return pd&&rd&&(new Date(rd+"T"+(rt||"10:00"))>new Date(pd+"T"+(pt||"10:00")))}
+/* ============ ROUTER ============ */
+var app=document.getElementById("app");
+function route(){
+ var hash=location.hash||"#/";
+ var qIndex=hash.indexOf("?");
+ var path=qIndex>-1?hash.slice(1,qIndex):hash.slice(1);
+ var params=new URLSearchParams(qIndex>-1?hash.slice(qIndex+1):"");
+ if(!path)path="/";
+ var parts=path.split("/").filter(Boolean);
+ var html="";
+ if(parts.length===0)html=viewHome();
+ else if(parts[0]==="fleet")html=viewFleet();
+ else if(parts[0]==="vehicle")html=viewVehicle(parts[1]);
+ else if(parts[0]==="services")html=viewServices();
+ else if(parts[0]==="service")html=viewService(parts[1]);
+ else if(parts[0]==="about")html=viewAbout();
+ else if(parts[0]==="contact")html=viewContact(params);
+ else if(parts[0]==="my-booking")html=viewMyBooking();
+ else if(parts[0]==="booking")html=viewBooking(parts[1]);
+ else if(parts[0]==="legal")html=viewLegal(parts[1]);
+ else html=viewHome();
+ app.innerHTML=html;
+ renderChrome(path);
+ document.getElementById("mmenu").classList.remove("open");
+ document.getElementById("wapanel").classList.remove("open");
+ window.scrollTo(0,0);
+ bind();
+ reveal();
+ onScroll();
+}
+function reveal(){
+ var els=document.querySelectorAll(".rv");
+ if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.05,rootMargin:"0px 0px 120px 0px"});
+ els.forEach(function(e){io.observe(e)});
+ setTimeout(function(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){e.classList.add("in")})},2200);
+}
+function onScroll(){
+ var hdr=document.getElementById("hdr");
+ var inner=!(location.hash===""||location.hash==="#/"||location.hash==="#");
+ hdr.classList.toggle("solid",inner||window.scrollY>40);
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("hashchange",route);
+document.getElementById("burger").addEventListener("click",function(){
+ var m=document.getElementById("mmenu");m.classList.add("open");this.setAttribute("aria-expanded","true");
+});
+document.getElementById("mclose").addEventListener("click",function(){document.getElementById("mmenu").classList.remove("open")});
+document.getElementById("wabtn").addEventListener("click",function(){
+ var p=document.getElementById("wapanel");var open=p.classList.toggle("open");this.setAttribute("aria-expanded",open);
+});
+document.getElementById("wacta").addEventListener("click",function(){document.getElementById("wapanel").classList.remove("open")});
+/* category shortcuts anywhere */
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-catgo]");
+ if(t){state.fleetCat=t.getAttribute("data-catgo");if(location.hash==="#/fleet"){route()}else{location.hash="#/fleet"}}
+});
+/* ============ PAGE BINDINGS ============ */
+function bind(){
+ /* hero search */
+ var sf=document.getElementById("searchform");
+ if(sf)sf.addEventListener("submit",function(e){
+  e.preventDefault();
+  var loc=document.getElementById("s-loc").value,pd=document.getElementById("s-pdate").value,pt=document.getElementById("s-ptime").value,
+      rd=document.getElementById("s-rdate").value,rt=document.getElementById("s-rtime").value,cat=document.getElementById("s-cat").value;
+  var err=document.getElementById("s-err");
+  if(!loc){err.textContent="Please select a pickup location to search available cars.";err.classList.add("show");document.getElementById("s-loc").focus();return}
+  if(!datesOk(pd,pt,rd,rt)){err.textContent="Return date and time must be after pickup. Please adjust your dates.";err.classList.add("show");return}
+  err.classList.remove("show");
+  state.search={loc:loc,pdate:pd,ptime:pt,rdate:rd,rtime:rt,cat:cat};
+  state.fleetCat=cat;state.booking=null;
+  location.hash="#/fleet";
+ });
+ /* fleet chips */
+ document.querySelectorAll("[data-chip]").forEach(function(ch){
+  ch.addEventListener("click",function(){state.fleetCat=ch.getAttribute("data-chip");route()});
+ });
+ var cs=document.getElementById("clearsearch");
+ if(cs)cs.addEventListener("click",function(){state.search=null;state.fleetCat="all";route()});
+ /* gallery */
+ document.querySelectorAll("[data-crop]").forEach(function(b){
+  b.addEventListener("click",function(){
+   document.querySelectorAll("[data-crop]").forEach(function(x){x.classList.remove("on")});
+   b.classList.add("on");
+   var m=document.getElementById("galmain");if(m)m.className="crop"+b.getAttribute("data-crop");
+  });
+ });
+ /* vehicle detail booking widget */
+ var vd=document.getElementById("vdform");
+ if(vd)vd.addEventListener("submit",function(e){
+  e.preventDefault();
+  var loc=document.getElementById("vd-loc").value,pd=document.getElementById("vd-pdate").value,pt=document.getElementById("vd-ptime").value,
+      rd=document.getElementById("vd-rdate").value,rt=document.getElementById("vd-rtime").value;
+  var ok=mark("vd-loc",!loc);
+  var dok=datesOk(pd,pt,rd,rt);
+  document.getElementById("vd-err").parentElement.classList.toggle("bad",!dok);
+  if(!ok||!dok)return;
+  state.search={loc:loc,pdate:pd,ptime:pt,rdate:rd,rtime:rt,cat:state.fleetCat};
+  state.booking=null;
+  var id=(location.hash.split("/")[2]||"sclass");
+  location.hash="#/booking/"+id;
+ });
+ /* contact */
+ var cf=document.getElementById("contactform");
+ if(cf)cf.addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("c-name").value.trim(),email=document.getElementById("c-email").value.trim(),
+      phone=document.getElementById("c-phone").value.trim(),msg=document.getElementById("c-msg").value.trim();
+  var ok=true;
+  ok=mark("c-name",name.length<2)&&ok;
+  ok=mark("c-email",!validEmail(email))&&ok;
+  ok=mark("c-phone",phone!==""&&!validPhone(phone))&&ok;
+  ok=mark("c-msg",msg.length<10)&&ok;
+  if(!ok)return;
+  document.getElementById("contactzone").innerHTML='<div class="success" style="padding:36px 10px"><div class="ring">✓</div><h3 style="font-size:28px">Thank you, '+esc(name.split(" ")[0])+'</h3><p style="color:var(--mut);max-width:460px;margin:12px auto 22px">Your enquiry has been noted in this concept demo. Nothing has been sent — in the live service our team would reply to <b style="color:var(--gold2)">'+esc(email)+'</b> shortly.</p><a class="btn btn-gold" href="#/fleet">Browse the Fleet</a></div>';
+ });
+ /* my booking */
+ var mb=document.getElementById("mbform");
+ if(mb)mb.addEventListener("submit",function(e){
+  e.preventDefault();
+  var ref=document.getElementById("mb-ref").value.trim().toUpperCase(),email=document.getElementById("mb-email").value.trim();
+  var ok=true;ok=mark("mb-ref",ref.length<4)&&ok;ok=mark("mb-email",!validEmail(email))&&ok;
+  if(!ok)return;
+  var b=state.booking,zone=document.getElementById("mbzone");
+  if(b&&b.ref&&b.ref===ref&&b.email.toLowerCase()===email.toLowerCase()){
+   var v=veh(b.vehicle);
+   zone.innerHTML='<div><span class="tag">Demo Booking Found</span><h3 style="margin-top:16px">'+esc(v.name)+'</h3>'
+   +'<div class="sumrow"><span>Reference</span><b>'+esc(b.ref)+'</b></div>'
+   +'<div class="sumrow"><span>Pickup</span><b>'+esc(b.loc)+' — '+fmtDate(b.pdate)+' at '+esc(b.ptime)+'</b></div>'
+   +'<div class="sumrow"><span>Return</span><b>'+esc(b.rloc||b.loc)+' — '+fmtDate(b.rdate)+' at '+esc(b.rtime)+'</b></div>'
+   +'<div class="sumrow"><span>Driver</span><b>'+esc(b.name)+'</b></div>'
+   +'<div class="sumrow" style="border:none"><span>Status</span><b style="color:var(--gold2)">Demo only — not a real reservation</b></div>'
+   +'<div class="notebox" style="margin-top:18px">In the live service you could amend dates, add extras or cancel from here. Nothing was booked or charged in this concept.</div>'
+   +'<a class="btn btn-ghost" href="#/fleet" style="margin-top:20px">Browse the Fleet</a></div>';
+  }else{
+   zone.innerHTML='<div class="success" style="padding:30px 10px"><div class="ring">?</div><h3 style="font-size:26px">No demo booking found</h3><p style="color:var(--mut);max-width:480px;margin:12px auto 22px">We could not find reference <b style="color:var(--gold2)">'+esc(ref)+'</b> for that email in this concept. This demo has no live booking system — complete the booking flow to generate a reference, then look it up here.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="#/fleet">Start a Demo Booking</a><button class="btn btn-ghost" id="mbagain">Try Again</button></div></div>';
+   document.getElementById("mbagain").addEventListener("click",function(){route()});
+  }
+ });
+ /* booking steps */
+ var b=state.booking;
+ var bk1=document.getElementById("bk1");
+ if(bk1){
+  document.getElementById("bk-veh").addEventListener("change",function(){
+   b.vehicle=this.value;b.touched=true;b.selecting=true;route();
+  });
+  bk1.addEventListener("submit",function(e){
+   e.preventDefault();
+   b.loc=document.getElementById("bk-loc").value;
+   b.rloc=document.getElementById("bk-rloc").value||b.loc;
+   b.pdate=document.getElementById("bk-pdate").value;b.ptime=document.getElementById("bk-ptime").value;
+   b.rdate=document.getElementById("bk-rdate").value;b.rtime=document.getElementById("bk-rtime").value;
+   var ok=mark("bk-loc",!b.loc);
+   var dok=datesOk(b.pdate,b.ptime,b.rdate,b.rtime);
+   mark("bk-rdate",!dok);
+   if(!ok||!dok)return;
+   b.touched=true;b.step=2;route();
+  });
+ }
+ document.querySelectorAll("[data-extra]").forEach(function(x){
+  x.addEventListener("change",function(){if(b){b.extras[x.getAttribute("data-extra")]=x.checked;
+   var aside=document.querySelector("#bkgrid aside");if(aside)aside.innerHTML=bookingSummary(b);}});
+ });
+ var bk2=document.getElementById("bk2next");
+ if(bk2)bk2.addEventListener("click",function(){b.step=3;route()});
+ var bk3=document.getElementById("bk3");
+ if(bk3)bk3.addEventListener("submit",function(e){
+  e.preventDefault();
+  b.name=document.getElementById("bk-name").value.trim();
+  b.email=document.getElementById("bk-email").value.trim();
+  b.phone=document.getElementById("bk-phone").value.trim();
+  b.licence=document.getElementById("bk-lic").value.trim();
+  b.notes=document.getElementById("bk-notes").value.trim();
+  b.age=document.getElementById("bk-age").checked;
+  var ok=true;
+  ok=mark("bk-name",b.name.length<2)&&ok;
+  ok=mark("bk-email",!validEmail(b.email))&&ok;
+  ok=mark("bk-phone",!validPhone(b.phone))&&ok;
+  ok=mark("bk-age",!b.age)&&ok;
+  if(!ok)return;
+  b.step=4;route();
+ });
+ document.querySelectorAll("[data-bkback]").forEach(function(x){
+  x.addEventListener("click",function(){if(b&&b.step>1){b.step--;route()}});
+ });
+ var conf=document.getElementById("bkconfirm");
+ if(conf)conf.addEventListener("click",function(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",ref="AD-";
+  for(var i=0;i<6;i++)ref+=chars.charAt(Math.floor(Math.random()*chars.length));
+  b.ref=ref;state.lastRef=ref;b.step=5;route();
+ });
+}
+route();
+</script>
+</body>
+</html>
